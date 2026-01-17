@@ -152,7 +152,7 @@ function CMEcard() {
                   <img
                     src={course.imgurl}
                     alt="The Heart"
-                    className="w-32 sm:w-36 md:w-40 lg:w-[150px]"
+                    className="w-32 sm:w-36 md:w-40 lg:w-37.5"
                   />
                 </div>
               </motion.div>
