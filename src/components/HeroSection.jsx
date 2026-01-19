@@ -12,11 +12,16 @@ import {
   Heart,
   Pill,
   Activity,
+  Loader2,
 } from "lucide-react";
+import Link from "next/link";
 
 function HeroSection() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [aiResponse, setAiResponse] = useState(null);
+  const [showResponse, setShowResponse] = useState(false);
 
   const suggestions = [
     { label: "Cardiology guidelines", icon: Heart },
@@ -24,6 +29,122 @@ function HeroSection() {
     { label: "Treatment protocols", icon: Pill },
     { label: "Surgical updates", icon: Activity },
   ];
+
+  const handleAIQuery = async () => {
+    if (!searchQuery.trim()) return;
+
+    setIsLoading(true);
+    setShowResponse(false);
+
+    try {
+      // Your Google Gemini API Key
+      const API_KEY = "AIzaSyA1Khbmmb5DCEZjeGf6bILZNT4kafXVh-g"; // Replace with your actual key
+
+      console.log("Sending query:", searchQuery);
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash-lite:generateContent?key=${API_KEY}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  {
+                    text: `You are a medical AI assistant for GCIMS (Global Council of Integrative Medical Sciences). 
+
+IMPORTANT: Keep your response SHORT and CONCISE (maximum 3-4 sentences or 80-100 words).
+
+Context: GCIMS offers Fellowship programs in Cardiology, Critical Care, Emergency Medicine, Diabetes, Gastroenterology with AI-powered learning and CME/CPD accreditation.
+
+Provide accurate, brief medical information. If relevant, mention 1-2 GCIMS courses at the end.
+
+Question: ${searchQuery}`,
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              temperature: 0.7,
+              maxOutputTokens: 200,
+              topP: 0.8,
+              topK: 10,
+            },
+          }),
+        },
+      );
+
+      console.log("Response status:", response.status);
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error("API Error:", errorData);
+        throw new Error(
+          `API Error: ${errorData.error?.message || "Unknown error"}`,
+        );
+      }
+
+      const data = await response.json();
+      console.log("Full API Response:", data);
+
+      // Check multiple possible response structures
+      let aiText = null;
+
+      if (data.candidates && data.candidates.length > 0) {
+        const candidate = data.candidates[0];
+
+        if (
+          candidate.content &&
+          candidate.content.parts &&
+          candidate.content.parts.length > 0
+        ) {
+          aiText = candidate.content.parts[0].text;
+        }
+      }
+
+      if (!aiText) {
+        console.error("Unexpected response structure:", data);
+        throw new Error("Could not extract text from response");
+      }
+
+      setAiResponse(aiText);
+      setShowResponse(true);
+    } catch (error) {
+      console.error("AI Error:", error);
+
+      // Better error messages
+      let errorMessage = "Sorry, I couldn't process your request. ";
+
+      if (error.message.includes("API_KEY")) {
+        errorMessage += "Please check your API key.";
+      } else if (error.message.includes("quota")) {
+        errorMessage += "API quota exceeded. Please try again later.";
+      } else if (error.message.includes("blocked")) {
+        errorMessage += "Content was blocked. Try rephrasing your question.";
+      } else {
+        errorMessage += "Please try again.";
+      }
+
+      setAiResponse(errorMessage);
+      setShowResponse(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSuggestionClick = (label) => {
+    setSearchQuery(label);
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      handleAIQuery();
+    }
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 md:pb-20 gradient-mesh noise overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-40" />
@@ -51,7 +172,7 @@ function HeroSection() {
           >
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-medium text-muted-foreground tracking-wide">
-              Welcome Doctor
+              Welcome Doctor - AI Assistant Active
             </span>
           </motion.div>
 
@@ -109,21 +230,72 @@ function HeroSection() {
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
+              onKeyPress={handleKeyPress}
               placeholder="Ask anything about treatments, protocols, or research..."
               className="w-full pl-12 sm:pl-16 pr-14 sm:pr-16 py-4 sm:py-5 rounded-xl sm:rounded-2xl glass-card text-foreground placeholder:text-muted-foreground/60 focus:outline-none transition-all text-sm sm:text-base"
               data-testid="input-search"
             />
             <button
-              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-linear-to-r from-primary to-cyan-400 text-primary-foreground hover:opacity-90 transition-all"
+              onClick={handleAIQuery}
+              disabled={isLoading || !searchQuery.trim()}
+              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-linear-to-r from-primary to-cyan-400 text-primary-foreground hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               data-testid="button-search"
             >
-              <SendHorizonal
-                className="w-4 h-4 sm:w-5 sm:h-5"
-                strokeWidth={2}
-              />
+              {isLoading ? (
+                <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
+              ) : (
+                <SendHorizonal
+                  className="w-4 h-4 sm:w-5 sm:h-5"
+                  strokeWidth={2}
+                />
+              )}
             </button>
           </div>
         </motion.div>
+
+        {/* AI Response Box */}
+        {showResponse && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="max-w-3xl mx-auto mt-8 mb-8"
+          >
+            <div className="rounded-xl sm:rounded-2xl backdrop-blur-xl bg-linear-to-br from-primary/10 to-cyan-500/10 border border-primary/30 p-5 sm:p-6 md:p-8 text-left shadow-2xl">
+              <div className="flex items-start gap-3 sm:gap-4 mb-4">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-linear-to-br from-primary to-cyan-400 flex items-center justify-center flex-shrink-0">
+                  <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground mb-1">
+                    GCIMS AI Assistant
+                  </h3>
+                  <p className="text-xs text-primary/80">Powered by GCIMS AI</p>
+                </div>
+              </div>
+
+              <div className="prose prose-invert max-w-none">
+                <p className="text-xs sm:text-sm md:text-base text-muted-foreground/90 leading-relaxed whitespace-pre-wrap">
+                  {aiResponse}
+                </p>
+              </div>
+
+              <div className="mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-white/10">
+                <p className="text-xs text-muted-foreground/60 mb-3 sm:mb-4">
+                  Explore Related Courses
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    href={"/courses"}
+                    className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary/50 transition-all text-xs sm:text-sm text-primary font-semibold"
+                  >
+                    Courses →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
 
         <motion.div
           initial={{ opacity: 0 }}
@@ -136,6 +308,7 @@ function HeroSection() {
             return (
               <button
                 key={i}
+                onClick={() => handleSuggestionClick(suggestion.label)}
                 className="group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl glass-light hover:bg-white/5 hover:border-primary/30 transition-all duration-300"
                 data-testid={`chip-suggestion-${i}`}
               >
@@ -186,3 +359,22 @@ function HeroSection() {
 }
 
 export default HeroSection;
+
+// const API_KEY = "AIzaSyXXXXXXXXXXXXXXX"; // real Gemini key
+
+// const response = await fetch(
+//   `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,
+//   {
+//     method: "POST",
+//     headers: {
+//       "Content-Type": "application/json",
+//     },
+//     body: JSON.stringify({
+//       contents: [
+//         {
+//           parts: [{ text: searchQuery }],
+//         },
+//       ],
+//     }),
+//   }
+// );

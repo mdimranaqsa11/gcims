@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { ArrowRight, Star, Zap } from "lucide-react";
 import { motion } from "framer-motion";
+import { allCourses } from "@/data/coursesDate";
+import Link from "next/link";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -25,64 +27,7 @@ function TopCourseCards() {
     setMounted(true);
   }, []);
 
-  const courses = [
-    {
-      id: 1,
-      title: "Fellowship in Critical Care Medicine",
-      image: "/images/Care Medicine.png",
-      rating: 4.3,
-      reviews: "2.4K",
-    },
-    {
-      id: 2,
-      title: "Fellowship in Clinical Cardiology",
-      image: "/images/clinical cardilogy.png",
-      rating: 4.8,
-      reviews: "1.8K",
-    },
-    {
-      id: 3,
-      title: "AI and Future of Robotic Surgery",
-      image: "/images/future of rebote.png",
-      rating: 4.9,
-      reviews: "3.1K",
-    },
-    {
-      id: 4,
-      title: "Fellowship in Emergency Medicine",
-      image: "/images/emergency-medicin.png",
-      rating: 4.1,
-      reviews: "4.2K",
-    },
-    {
-      id: 5,
-      title: "Fellowship in Diabetes Mellitus",
-      image: "/images/Diabetes Care Consultation.png",
-      rating: 4.1,
-      reviews: "4.2K",
-    },
-    {
-      id: 6,
-      title: "Fellowship in Gastroenterology",
-      image: "/images/Gastroenterology Consultation.png",
-      rating: 4.1,
-      reviews: "4.2K",
-    },
-    {
-      id: 7,
-      title: "Fellowship in Gyn & Obs",
-      image: "/images/gyno.png",
-      rating: 4.1,
-      reviews: "4.2K",
-    },
-    {
-      id: 8,
-      title: "Fellowship in Psychosomatic & C-L Psychiatry",
-      image: "/images/sycology.png",
-      rating: 4.1,
-      reviews: "4.2K",
-    },
-  ];
+  const courses = allCourses;
 
   return (
     <section className="py-10 sm:py-12 md:py-14 relative overflow-hidden">
@@ -132,7 +77,7 @@ function TopCourseCards() {
           variants={stagger}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 md:gap-6 lg:gap-x-6 lg:gap-y-8"
         >
-          {courses.map((course, idx) => (
+          {courses.slice(0, 8).map((course, idx) => (
             <div
               key={course.id}
               className={`group relative rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:scale-[1.03] ${
@@ -198,8 +143,11 @@ function TopCourseCards() {
                 </div>
 
                 {/* Buy Now Button */}
-                <button
+                <Link
+                  href={`/coursesDetail/${course.id}`}
                   className="
+                  block
+                   text-center
     relative overflow-hidden
     w-full py-2.5 sm:py-3 rounded-full
     text-white text-xs sm:text-sm font-semibold
@@ -240,7 +188,7 @@ function TopCourseCards() {
 
                   {/* Text */}
                   <span className="relative z-10">View Details</span>
-                </button>
+                </Link>
               </div>
 
               {/* Hover Glow Effect */}
@@ -261,7 +209,8 @@ function TopCourseCards() {
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <button
+          <Link
+            href={"/courses"}
             className="group inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg transition-all duration-300 hover:scale-105"
             style={{
               background:
@@ -275,7 +224,7 @@ function TopCourseCards() {
           >
             <span>View All Courses</span>
             <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

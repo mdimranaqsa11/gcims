@@ -86,10 +86,10 @@ function Navigation() {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
               {[
-                { name: "Courses", link: "#" },
+                { name: "Courses", link: "/courses" },
                 { name: "About", link: "/about" },
-                { name: "Research", link: "#" },
-                { name: "Contact", link: "#" },
+                { name: "Research", link: "/Research" },
+                { name: "Contact", link: "/Contact" },
               ].map((item, index) => (
                 <Link
                   key={index}
@@ -145,10 +145,10 @@ function Navigation() {
                   className="py-4 border-t border-white/5 mt-3"
                 >
                   {[
-                    { name: "Courses", link: "#" },
+                    { name: "Courses", link: "/courses" },
                     { name: "About", link: "/about" },
-                    { name: "Research", link: "#" },
-                    { name: "Contact", link: "#" },
+                    { name: "Research", link: "/Research" },
+                    { name: "Contact", link: "/Contact" },
                   ].map((item, index) => (
                     <Link
                       key={index}
