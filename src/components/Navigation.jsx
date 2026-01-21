@@ -4,9 +4,11 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import LoginModal from "@/components/LoginModal";
 
 function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   const menuVariants = {
     closed: {
@@ -111,6 +113,7 @@ function Navigation() {
               <button
                 className="px-3 sm:px-4 md:px-5 py-1.5 sm:py-2 md:py-2.5 rounded-lg sm:rounded-xl bg-linear-to-r from-primary to-cyan-400 text-primary-foreground text-xs sm:text-sm font-medium hover:opacity-90 transition-all glow-cyan shimmer"
                 data-testid="button-getstarted"
+                onClick={() => setIsLoginOpen(true)}
               >
                 Get Started
               </button>
@@ -165,6 +168,10 @@ function Navigation() {
             )}
           </AnimatePresence>
         </div>
+        <LoginModal
+          isOpen={isLoginOpen}
+          onClose={() => setIsLoginOpen(false)}
+        />
       </div>
     </motion.nav>
   );

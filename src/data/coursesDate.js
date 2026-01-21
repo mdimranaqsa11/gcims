@@ -1,3 +1,5 @@
+import { Heart, HeartPulse } from "lucide-react";
+
 export const allCourses = [
   {
     id: 1,
@@ -207,7 +209,7 @@ export const allCourses = [
   {
     id: 14,
     title: "Fellowship in Pediatrics",
-    category: "Pediatrics",
+    category: "The Heart",
     image: "/images/Pediatric.png",
     rating: 4.1,
     reviews: "4.2K",
@@ -222,7 +224,7 @@ export const allCourses = [
   {
     id: 15,
     title: "Fellowship in Aesthetic Medicine",
-    category: "Aesthetic Medicine",
+    category: "PCOD",
     image: "/images/laser.png",
     rating: 4.1,
     reviews: "4.2K",
@@ -248,5 +250,62 @@ export const allCourses = [
     level: "Intermediate",
     instructor: "Dr. Rahul Mehta",
     description: "Integrated approach to mental and physical health.",
+  },
+];
+
+export const CMECardCourses = [
+  {
+    id: 1,
+    title: "The Heart: Challenges & Integrated Approaches",
+    category: "Cardiology",
+    icon: Heart,
+    image: "/images/heartElement.png",
+    detailImage: "/images/theheartcme.png",
+    youTubeIframe:
+      "https://www.youtube.com/embed/prW_Ymvhp0A?si=J0fXaMM-15XMfHoy",
+    rating: 4.6,
+    reviews: 1500,
+    students: 1800,
+    duration: "10 Hours",
+    cme: 18,
+    level: "Intermediate",
+    instructor: "Dr. Prerit Agarwal",
+    instructorTitle: "Consultant in Cardiology, International Cardiology",
+    description: "An integrated approach to cardiovascular health.",
+    caseDescription:
+      "The Heart: Challenges & Integrated Approaches is a comprehensive program focusing on the complex interplay of cardiac health. This course covers optimal medical treatment, including antiplatelet agents, statins, beta-blockers, ACE inhibitors, and lifestyle modifications to reduce risk factors. In addition, it explores interventional cardiology techniques and surgical approaches when medical therapy is insufficient.",
+    caseSummary:
+      "Cardiovascular disease remains a leading cause of morbidity and mortality worldwide. The prevalence of coronary heart disease (CHD) varies globally, with higher rates in South Asia, the Middle East, and Eastern Europe. This course addresses the challenges in managing heart disease through integrated medical, interventional, and surgical approaches. Despite advances in treatment, heart disease continues to be a major health concern requiring comprehensive management strategies.",
+    likes: 45,
+    views: 701,
+    shares: 9,
+    favorites: 16,
+  },
+  {
+    id: 2,
+    title: "Understanding Polycystic Ovarian Disease (PCOD)",
+    category: "PCOD",
+    icon: HeartPulse,
+    image: "/images/Female Reproductive System.png",
+    detailImage: "/images/pcod-cme.png",
+    youTubeIframe:
+      "https://www.youtube.com/embed/oQWUEicbLPc?si=rTJYiyVIo5DHqABK",
+    rating: 4.6,
+    reviews: 1500,
+    students: 5800,
+    duration: "8 Hours",
+    cme: 18,
+    level: "Intermediate",
+    instructor: "Dr. Parminder Kaur",
+    instructorTitle: "Specialist in Gynecology & Women's Health",
+    description: "Clinical insights into diagnosis and management of PCOD.",
+    caseDescription:
+      "Understanding Polycystic Ovarian Disease (PCOD) provides comprehensive insights into the diagnosis, pathophysiology, and management of PCOD. This course covers hormonal imbalances, metabolic complications, fertility challenges, and evidence-based treatment protocols including lifestyle modifications, medications, and advanced reproductive techniques.",
+    caseSummary:
+      "PCOD affects millions of women worldwide and is one of the most common endocrine disorders. The prevalence varies across populations, with significant impact on reproductive health, metabolic function, and quality of life. This course addresses diagnostic criteria, treatment options, and long-term management strategies to help healthcare professionals provide optimal care for patients with PCOD.",
+    likes: 149,
+    views: 600,
+    shares: 7,
+    favorites: 14,
   },
 ];

@@ -12,6 +12,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { CMECardCourses } from "@/data/coursesDate";
+import Link from "next/link";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -28,35 +30,13 @@ const stagger = {
 };
 
 function CMEcard() {
-  const courses = [
-    {
-      id: 1,
-      icon: Heart,
-      category: "The Heart",
-      title: "The Heart, Challenges & Integrated Approaches",
-      duration: "10 hours",
-      credits: "10 CME",
-      level: "Advanced",
-      students: "1.4K",
-      imgurl: "/images/heartElement.png",
-    },
-    {
-      id: 2,
-      icon: HeartPulse,
-      category: "PCOD",
-      title: "Understanding Polycystic Ovarian Disease (PCOD)",
-      duration: "8 hours",
-      credits: "8 CME",
-      level: "Intermediate",
-      students: "1.8K",
-      imgurl: "/images/Female Reproductive System.png",
-    },
-  ];
+  const courses = CMECardCourses;
+
   return (
     <section className="py-10 sm:py-12 md:py-14 relative">
       <div className="absolute inset-0 bg-linear-to-b from-background via-card/20 to-background" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 block">
         <motion.div
           initial="initial"
           whileInView="animate"
@@ -101,7 +81,8 @@ function CMEcard() {
           {courses.map((course) => {
             const Icon = course.icon;
             return (
-              <motion.div
+              <Link
+                href={`/CMECardCourses/${course.id}`}
                 key={course.id}
                 variants={fadeInUp}
                 className="group relative p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl glass-card border-gradient cursor-pointer hover:scale-[1.02] transition-transform duration-300 flex flex-col sm:flex-row justify-between gap-4 sm:gap-0"
@@ -150,12 +131,12 @@ function CMEcard() {
                 </div>
                 <div className="w-full sm:w-[40%] flex justify-center items-center">
                   <img
-                    src={course.imgurl}
+                    src={course.image}
                     alt="The Heart"
                     className="w-32 sm:w-36 md:w-40 lg:w-37.5"
                   />
                 </div>
-              </motion.div>
+              </Link>
             );
           })}
         </motion.div>

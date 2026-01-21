@@ -17,14 +17,17 @@ function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8 text-xs sm:text-sm text-muted-foreground/60">
-            {["Privacy", "Terms", "Support", "Contact"].map((item) => (
+            {[
+              { name: "Privacy", link: "/privacy-policy" },
+              { name: "Terms", link: "/terms-conditions" },
+              { name: "Contact", link: "/Contact" },
+            ].map((item, index) => (
               <a
-                key={item}
-                href="#"
+                key={index}
+                href={item.link}
                 className="hover:text-foreground transition-colors"
-                data-testid={`footer-${item.toLowerCase()}`}
               >
-                {item}
+                {item.name}
               </a>
             ))}
           </div>
