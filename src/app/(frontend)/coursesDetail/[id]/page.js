@@ -100,14 +100,14 @@ export default function CourseDetailsPage() {
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Hero Section - Fully Responsive */}
-      <div className="relative h-64 sm:h-80 md:h-96 lg:h-[28rem] overflow-hidden">
+      <div className="relative h-60 sm:h-70 md:h-100 lg:h-120 overflow-hidden">
         <img
           src={course.image}
           alt={course.title}
           className="w-full h-full object-cover"
-          style={{ filter: "brightness(0.4)" }}
+          style={{ filter: "brightness(0.3)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+        {/* <div className="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent" /> */}
 
         <div className="absolute inset-0 flex items-end">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8 md:pb-12 w-full">
