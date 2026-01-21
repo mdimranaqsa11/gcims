@@ -270,7 +270,7 @@ export const CMECardCourses = [
     cme: 18,
     level: "Intermediate",
     instructor: "Dr. Prerit Agarwal",
-    instructorTitle: "Consultant in Cardiology, International Cardiology",
+    instructorTitle: "MS MCH (CTVS) Senior Cardiac Thoracic Surgeon",
     description: "An integrated approach to cardiovascular health.",
     caseDescription:
       "The Heart: Challenges & Integrated Approaches is a comprehensive program focusing on the complex interplay of cardiac health. This course covers optimal medical treatment, including antiplatelet agents, statins, beta-blockers, ACE inhibitors, and lifestyle modifications to reduce risk factors. In addition, it explores interventional cardiology techniques and surgical approaches when medical therapy is insufficient.",
@@ -297,7 +297,7 @@ export const CMECardCourses = [
     cme: 18,
     level: "Intermediate",
     instructor: "Dr. Parminder Kaur",
-    instructorTitle: "Specialist in Gynecology & Women's Health",
+    instructorTitle: "Gynaec Onco Surgeon & Robotic Surgeon",
     description: "Clinical insights into diagnosis and management of PCOD.",
     caseDescription:
       "Understanding Polycystic Ovarian Disease (PCOD) provides comprehensive insights into the diagnosis, pathophysiology, and management of PCOD. This course covers hormonal imbalances, metabolic complications, fertility challenges, and evidence-based treatment protocols including lifestyle modifications, medications, and advanced reproductive techniques.",
