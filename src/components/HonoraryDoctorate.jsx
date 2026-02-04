@@ -68,7 +68,7 @@ const HonoraryDoctorate = () => {
       {/* Section Header */}
       <div className="text-center mb-12 sm:mb-16 md:mb-20">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter mb-4 sm:mb-6">
-          <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
             Honorary Recognition
           </span>
         </h2>
@@ -85,7 +85,7 @@ const HonoraryDoctorate = () => {
           return (
             <div
               key={award.id}
-              className="group relative bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-6 sm:p-8 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/20 overflow-hidden"
+              className="group relative bg-linear-to-br from-gray-900 to-black border border-gray-800 rounded-2xl p-6 sm:p-8 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/20 overflow-hidden"
               style={{
                 animationDelay: `${index * 100}ms`,
                 animation: "fadeInUp 0.6s ease-out forwards",
@@ -93,10 +93,10 @@ const HonoraryDoctorate = () => {
               }}
             >
               {/* Animated Background Effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-linear-to-br from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               {/* Decorative Corner Accent */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-transparent rounded-bl-full transform translate-x-8 -translate-y-8 group-hover:translate-x-6 group-hover:-translate-y-6 transition-transform duration-500" />
+              <div className="absolute top-0 right-0 w-24 h-24 bg-linear-to-br from-cyan-500/10 to-transparent rounded-bl-full transform translate-x-8 -translate-y-8 group-hover:translate-x-6 group-hover:-translate-y-6 transition-transform duration-500" />
 
               {/* Icon */}
               <div className="relative mb-5 sm:mb-6">
@@ -138,7 +138,7 @@ const HonoraryDoctorate = () => {
               </div>
 
               {/* Bottom Accent Line */}
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-cyan-500/50 to-transparent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
             </div>
           );
         })}
@@ -146,7 +146,7 @@ const HonoraryDoctorate = () => {
 
       {/* Call to Action */}
       <div className="mt-12 sm:mt-16 md:mt-20 text-center">
-        <div className="inline-block bg-gradient-to-r from-gray-900 to-black border border-cyan-500/30 rounded-2xl p-6 sm:p-8 md:p-10 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/10">
+        <div className="inline-block bg-linear-to-r from-gray-900 to-black border border-cyan-500/30 rounded-2xl p-6 sm:p-8 md:p-10 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/10">
           <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3 sm:mb-4">
             Apply for Recognition
           </h3>
@@ -154,7 +154,7 @@ const HonoraryDoctorate = () => {
             If you believe you meet the criteria for any of our prestigious
             awards, we invite you to submit your application for consideration.
           </p>
-          <button className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 text-black font-semibold rounded-xl hover:from-cyan-400 hover:to-cyan-500 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/50 text-sm sm:text-base">
+          <button className="px-6 sm:px-8 py-3 sm:py-4 bg-linear-to-r from-cyan-500 to-cyan-600 text-black font-semibold rounded-xl hover:from-cyan-400 hover:to-cyan-500 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/50 text-sm sm:text-base">
             Submit Application
           </button>
         </div>
