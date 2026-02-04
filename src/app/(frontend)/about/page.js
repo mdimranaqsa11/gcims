@@ -2,6 +2,7 @@ import TeachingApproach from "@/components/TeachingApproach";
 import GlobalStandards from "@/components/GlobalStandards";
 import React from "react";
 import OurValues from "@/components/OurValues";
+import HonoraryDoctorate from "@/components/HonoraryDoctorate";
 
 export default function About() {
   return (
@@ -36,6 +37,7 @@ export default function About() {
       </p>
       <TeachingApproach />
       <GlobalStandards />
+      <HonoraryDoctorate />
       <OurValues />
     </div>
   );
