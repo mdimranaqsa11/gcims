@@ -36,7 +36,7 @@ const Faculty = () => {
     {
       icon: Award,
       name: "PROF Dr. Mohamed Khalid",
-      degrees: "MBBCH, MD, CCST, FRCR",
+      degrees: "MBBS, MD, CCST, FRCR",
       position: "Program Coordinator",
       description:
         "As Program Coordinator, Prof. Dr. Mohamed Khalid ensures that every program at GCIMS delivers practical knowledge grounded in science.",
