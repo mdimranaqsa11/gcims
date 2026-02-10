@@ -90,7 +90,7 @@ const Faculty = () => {
       {/* Section Header */}
       <div className="text-center mb-12 sm:mb-16 md:mb-20">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter mb-4 sm:mb-6">
-          <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
             Our Distinguished Faculty
           </span>
         </h2>
@@ -107,7 +107,7 @@ const Faculty = () => {
           return (
             <div
               key={index}
-              className="group relative bg-gradient-to-br from-gray-900 via-black to-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-7 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/20 overflow-hidden"
+              className="group relative bg-linear-to-br from-gray-900 via-black to-gray-900 border border-gray-800 rounded-2xl p-6 sm:p-7 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/20 overflow-hidden"
               style={{
                 animationDelay: `${index * 80}ms`,
                 animation: "fadeInScale 0.6s ease-out forwards",
@@ -115,14 +115,14 @@ const Faculty = () => {
               }}
             >
               {/* Animated Background Glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-linear-to-br from-cyan-500/5 via-transparent to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               {/* Top Corner Accent */}
               <div className="absolute -top-12 -right-12 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all duration-500" />
 
               {/* Icon Badge */}
               <div className="relative mb-5 flex justify-between items-start">
-                <div className="inline-flex p-3 bg-gradient-to-br from-cyan-500/10 to-cyan-600/10 rounded-xl border border-cyan-500/20 group-hover:border-cyan-500/40 group-hover:shadow-lg group-hover:shadow-cyan-500/20 transition-all duration-300">
+                <div className="inline-flex p-3 bg-linear-to-br from-cyan-500/10 to-cyan-600/10 rounded-xl border border-cyan-500/20 group-hover:border-cyan-500/40 group-hover:shadow-lg group-hover:shadow-cyan-500/20 transition-all duration-300">
                   <IconComponent className="w-6 h-6 text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300" />
                 </div>
               </div>
@@ -153,10 +153,10 @@ const Faculty = () => {
               </div>
 
               {/* Bottom Accent Line */}
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-linear-to-r from-transparent via-cyan-500 to-transparent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
 
               {/* Side Accent Line */}
-              <div className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-cyan-500/50 via-cyan-400 to-cyan-500/50 transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
+              <div className="absolute top-0 bottom-0 left-0 w-1 bg-linear-to-b from-cyan-500/50 via-cyan-400 to-cyan-500/50 transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
             </div>
           );
         })}
@@ -164,7 +164,7 @@ const Faculty = () => {
 
       {/* Bottom Info Card */}
       <div className="mt-12 sm:mt-16 text-center">
-        <div className="inline-block bg-gradient-to-r from-gray-900 to-black border border-cyan-500/20 rounded-2xl p-6 sm:p-8 hover:border-cyan-500/40 transition-all duration-300">
+        <div className="inline-block bg-linear-to-r from-gray-900 to-black border border-cyan-500/20 rounded-2xl p-6 sm:p-8 hover:border-cyan-500/40 transition-all duration-300">
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-cyan-500/10 rounded-full flex items-center justify-center border border-cyan-500/30">
