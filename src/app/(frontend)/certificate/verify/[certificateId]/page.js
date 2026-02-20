@@ -46,13 +46,15 @@ export default async function VerifyCertificate({ params }) {
 
             <h1 className="text-3xl font-bold text-white mb-4">
               <span className="bg-gradient-to-r from-red-400 to-red-600 bg-clip-text text-transparent">
-                Invalid Certificate
+                {/* Invalid Certificate */} Verification Problem Detected
               </span>
             </h1>
 
             <p className="text-lg text-gray-400 mb-6">
-              This certificate could not be verified. It may be fake or does not
-              exist in our system.
+              {/* This certificate could not be verified. It may be fake or does not
+              exist in our system. */}
+              We are facing the same technical issue while fetching the
+              certificate details.
             </p>
 
             <div className="bg-red-500/10 border-l-4 border-red-500 p-4 mb-6 text-left rounded-lg backdrop-blur-sm">
