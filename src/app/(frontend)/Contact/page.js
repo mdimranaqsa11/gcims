@@ -53,6 +53,29 @@ export default function Contact() {
               </div>
 
               <div className="flex gap-3">
+                <MapPin className="text-cyan-400 mt-1" size={18} />
+                <div>
+                  <p className="text-white font-medium">
+                    GCIMS – Mescow, Russia Office
+                  </p>
+                  <p>Rublyovskoye Hwy 36k2, entrance 2, Mescow, Russia</p>
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <Phone className="text-cyan-400 mt-1" size={18} />
+                <div>
+                  <p className="text-white font-medium">Phone</p>
+                  <a
+                    href="tel:+27655887055"
+                    className="hover:text-cyan-400 transition"
+                  >
+                    +79 998 5117 86
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex gap-3">
                 <Mail className="text-cyan-400 mt-1" size={18} />
                 <div>
                   <p className="text-white font-medium">Email</p>

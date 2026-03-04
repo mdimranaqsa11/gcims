@@ -70,7 +70,7 @@ function Navigation() {
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-3.5 rounded-xl sm:rounded-2xl glass overflow-hidden">
           <div className="flex items-center justify-between">
             <Link href={"/"} className="flex items-center gap-2 sm:gap-3">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-15 md:h-15 glow-cyan-lg overflow-hidden rounded-full bg-white flex items-center justify-center">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-15 md:h-15 overflow-hidden rounded-full flex items-center justify-center">
                 <img
                   src="/images/gcimsLogo.png"
                   alt="logo"

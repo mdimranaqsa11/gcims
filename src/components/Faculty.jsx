@@ -197,7 +197,7 @@ const Faculty = () => {
                 <GraduationCap className="w-6 h-6 text-cyan-400" />
               </div>
               <div className="text-left">
-                <div className="text-2xl font-bold text-white">7</div>
+                <div className="text-2xl font-bold text-white">17+</div>
                 <div className="text-sm text-gray-400">
                   Expert Faculty Members
                 </div>
