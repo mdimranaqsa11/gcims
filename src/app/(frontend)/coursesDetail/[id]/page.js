@@ -61,13 +61,6 @@ export default function CourseDetailsPage() {
     },
   ];
 
-  const eligibility = [
-    "MBBS, MD, MS, or DNB",
-    "Practicing Cardiologists",
-    "General Physicians",
-    "Medical Residents",
-  ];
-
   const pedagogyFeatures = [
     {
       title: "AI-Powered Learning",
@@ -239,7 +232,7 @@ export default function CourseDetailsPage() {
                 </h2>
               </div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 md:gap-4">
-                {eligibility.map((item, idx) => (
+                {course.eligibility.map((item, idx) => (
                   <li
                     key={idx}
                     className="flex items-center gap-2 text-xs sm:text-sm md:text-base text-gray-300"
