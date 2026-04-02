@@ -81,7 +81,7 @@ export default function CourseDetailsPage() {
 
   const faculty = [
     {
-      name: "PROF Dr. Mohamed Khalid",
+      name: "PROF Dr. Smith March",
       title: "Program Coordinator, South Africa",
     },
     {

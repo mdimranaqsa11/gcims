@@ -501,6 +501,28 @@ export const allCourses = [
       "Medical Residents",
     ],
   },
+  {
+    id: 25,
+    title: "Fellowship in Sports Injury & Musculoskeletal physiotherapy",
+    category: "Advance Physiotherapy",
+    image: "/images/sport-p.jpeg",
+    rating: 4.2,
+    reviews: "1.2K",
+    students: "7.6K",
+    duration: "12 Months",
+    cme: "20 CME",
+    price: "₹1,20,000",
+    level: "Intermediate",
+    instructor: "Dr. Smith March",
+    description:
+      "A Fellowship in Sports Injury & Musculoskeletal Physiotherapy is a specialized, 24 month post-graduate program designed for physiotherapists to gain advanced, hands-on training in diagnosing and rehabilitating athletes. Programs focus on manual therapy, biomechanical evaluation, injury prevention, and surgical rehab, often including clinical rotations to build practical expertise.",
+    eligibility: [
+      "MBBS, BPT, MPT,",
+      "Practicing Medical graduate",
+      "General Physicians",
+      "Medical Residents",
+    ],
+  },
 ];
 
 export const CMECardCourses = [
