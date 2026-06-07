@@ -327,6 +327,28 @@ export const allCourses = [
     ],
   },
   {
+    id: 30,
+    title: "Behavioral Neurology and Neuropsychiatry Fellowship",
+    category: "Neurology / Psychiatry",
+    image: "/images/nero-flo.png",
+    rating: 4.8,
+    reviews: "2.1K",
+    students: "6.5K",
+    duration: "12 Months",
+    cme: "24 CME",
+    price: "₹1,80,000",
+    level: "Advanced",
+    instructor: "Dr. Amit Sharma",
+    description:
+      "Comprehensive training in brain-behavior relationships, neuropsychiatric disorders, and advanced clinical management.",
+    eligibility: [
+      "MBBS, MD, DM, DNB",
+      "Neurologists & Psychiatrists",
+      "General Physicians with interest in Neurosciences",
+      "Medical Residents",
+    ],
+  },
+  {
     id: 16,
     title: "Fellowship in Psychosomatic & C-L Psychiatry",
     category: "Psychiatry",
