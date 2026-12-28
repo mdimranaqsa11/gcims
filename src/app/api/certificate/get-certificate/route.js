@@ -1,22 +1,17 @@
 import { NextResponse } from "next/server";
-import connectDB from "../../../../libs/mongoConfig";
-import Certificate from "../../../../model/Certificate";
+import { isLocal, readCertificates } from "../../../../libs/certificate";
 
 export async function GET() {
-  try {
-    await connectDB();
-    const certificates = await Certificate.find({}).lean();
-
-    return NextResponse.json({
-      success: true,
-      data: certificates,
-    });
-  } catch (error) {
-    console.error("GET /api/certificate ERROR:", error);
-
+  // This returns every student's personal details, so it is never served live
+  if (!isLocal) {
     return NextResponse.json(
-      { success: false, message: error.message },
-      { status: 500 },
+      { success: false, message: "Not found" },
+      { status: 404 },
     );
   }
+
+  return NextResponse.json({
+    success: true,
+    data: await readCertificates(),
+  });
 }

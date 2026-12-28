@@ -1,5 +1,4 @@
-import connectDB from "@/libs/mongoConfig";
-import Certificate from "@/model/Certificate";
+import { findCertificate } from "@/libs/certificate";
 import CertificateVerificationClient from "./CertificateVerificationClient";
 
 export async function generateMetadata({ params }) {
@@ -12,17 +11,16 @@ export default async function VerifyCertificate({ params }) {
   const { certificateId } = await params;
 
   let certificate = null;
-  let error = null;
+  let unavailable = false;
 
   try {
-    await connectDB();
-    certificate = await Certificate.findOne({ certificateId }).lean();
+    certificate = await findCertificate(certificateId);
   } catch (err) {
-    console.error("Database error:", err);
-    error = "Database connection error";
+    console.error("Certificate lookup error:", err);
+    unavailable = true;
   }
 
-  // Certificate not found
+  // Not found, or the lookup itself failed: these must not look the same
   if (!certificate) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center p-4">
@@ -46,15 +44,16 @@ export default async function VerifyCertificate({ params }) {
 
             <h1 className="text-3xl font-bold text-white mb-4">
               <span className="bg-gradient-to-r from-red-400 to-red-600 bg-clip-text text-transparent">
-                {/* Invalid Certificate */} Verification Problem Detected
+                {unavailable
+                  ? "Verification Temporarily Unavailable"
+                  : "Invalid Certificate"}
               </span>
             </h1>
 
             <p className="text-lg text-gray-400 mb-6">
-              {/* This certificate could not be verified. It may be fake or does not
-              exist in our system. */}
-              We are facing the same technical issue while fetching the
-              certificate details.
+              {unavailable
+                ? "We could not check this certificate because of a technical problem on our side. This does not mean the certificate is invalid. Please try again later."
+                : "This certificate could not be verified. No certificate with this ID exists in our system."}
             </p>
 
             <div className="bg-red-500/10 border-l-4 border-red-500 p-4 mb-6 text-left rounded-lg backdrop-blur-sm">
@@ -75,8 +74,12 @@ export default async function VerifyCertificate({ params }) {
     );
   }
 
-  // Convert certificate to plain object and pass to client component
-  const certificateData = JSON.parse(JSON.stringify(certificate));
-
-  return <CertificateVerificationClient certificate={certificateData} />;
+  // Only the ID and registration number go to the browser here. The student's
+  // details are fetched after the birth year has been checked on the server.
+  return (
+    <CertificateVerificationClient
+      certificateId={certificate.certificateId}
+      registrationNo={certificate.registrationNo}
+    />
+  );
 }

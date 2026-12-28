@@ -1,32 +1,54 @@
 "use client";
 
 import { useState } from "react";
+import { downloadCertificate } from "@/libs/downloadCertificate";
 
-export default function CertificateVerificationClient({ certificate }) {
-  const [isVerified, setIsVerified] = useState(false);
+export default function CertificateVerificationClient({
+  certificateId,
+  registrationNo,
+}) {
+  const [certificate, setCertificate] = useState(null);
   const [dobInput, setDobInput] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   // Verify DOB function
-  const handleVerifyDOB = () => {
+  const handleVerifyDOB = async () => {
     if (!dobInput || dobInput.length !== 4) {
       setError("Please enter 4 digits");
       return;
     }
 
     setIsLoading(true);
+    setError("");
 
-    // Get last 4 digits from certificate birthDate (year)
-    const birthYear = new Date(certificate.birthDate).getFullYear().toString();
-
-    if (dobInput === birthYear) {
-      setIsVerified(true);
-      setError("");
-    } else {
-      setError("Invalid date of birth. Please try again.");
+    try {
+      const response = await fetch("/api/certificate/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ certificateId, birthYear: dobInput }),
+      });
+      const result = await response.json();
+      if (result.success) {
+        setCertificate(result.data);
+      } else {
+        setError(result.message);
+      }
+    } catch {
+      setError("Could not reach the server. Please try again.");
     }
 
+    setIsLoading(false);
+  };
+
+  const handleDownload = async () => {
+    setIsLoading(true);
+    setError("");
+    try {
+      await downloadCertificate({ certificateId, birthYear: dobInput });
+    } catch (err) {
+      setError(err.message);
+    }
     setIsLoading(false);
   };
 
@@ -34,12 +56,13 @@ export default function CertificateVerificationClient({ certificate }) {
   const calculateAge = (birthDate) => {
     const today = new Date();
     const birth = new Date(birthDate);
-    let age = today.getFullYear() - birth.getFullYear();
-    const monthDiff = today.getMonth() - birth.getMonth();
+    // Birth dates are stored as UTC midnight
+    let age = today.getFullYear() - birth.getUTCFullYear();
+    const monthDiff = today.getMonth() - birth.getUTCMonth();
 
     if (
       monthDiff < 0 ||
-      (monthDiff === 0 && today.getDate() < birth.getDate())
+      (monthDiff === 0 && today.getDate() < birth.getUTCDate())
     ) {
       age--;
     }
@@ -52,13 +75,12 @@ export default function CertificateVerificationClient({ certificate }) {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC",
     });
   };
 
-  const studentAge = calculateAge(certificate.birthDate);
-
   // If not verified, show modal
-  if (!isVerified) {
+  if (!certificate) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center p-3 sm:p-4 md:p-6">
         <div className="max-w-md w-full">
@@ -82,13 +104,17 @@ export default function CertificateVerificationClient({ certificate }) {
 
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4 text-center">
               <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
-                Verification Required
+                Valid Certificate
               </span>
             </h1>
 
+            <p className="text-sm sm:text-base text-white font-semibold mb-3 text-center break-all">
+              Registration No: {registrationNo}
+            </p>
+
             <p className="text-sm sm:text-base text-gray-400 mb-6 sm:mb-8 text-center leading-relaxed px-2">
               Please enter the last 4 digits of your date of birth (year) to
-              verify your identity
+              view the certificate details
             </p>
 
             {/* Input Field */}
@@ -197,6 +223,8 @@ export default function CertificateVerificationClient({ certificate }) {
     );
   }
 
+  const studentAge = calculateAge(certificate.birthDate);
+
   // If verified, show certificate details
   return (
     <div className="min-h-screen bg-black py-6 sm:py-8 md:py-12 px-3 sm:px-4 md:px-6 lg:px-8">
@@ -221,7 +249,7 @@ export default function CertificateVerificationClient({ certificate }) {
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 sm:mb-3 px-4">
             <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent">
-              Certificate Verified Successfully
+              Valid Certificate
             </span>
           </h1>
 
@@ -388,6 +416,18 @@ export default function CertificateVerificationClient({ certificate }) {
               <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-gray-400 px-2">
                 📱 Scan this code to verify this certificate
               </p>
+            </div>
+
+            {/* Download */}
+            <div className="mt-6 text-center">
+              <button
+                onClick={handleDownload}
+                disabled={isLoading}
+                className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 disabled:from-gray-700 disabled:to-gray-800 disabled:text-gray-500 text-black font-bold py-3 px-8 rounded-xl transition-all duration-300"
+              >
+                {isLoading ? "Preparing..." : "Download Certificate (PDF)"}
+              </button>
+              {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
             </div>
 
             {/* Verification Badge */}
